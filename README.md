@@ -2,7 +2,7 @@
 
 A clean, responsive budget tracker for students and young professionals in Nigeria. You can log income and expenses in Naira, see where your money goes each month, and export your records to a spreadsheet.
 
-**Live demo:** https://YOUR-USERNAME.github.io/kobo/  <!-- replace after deploying -->
+**Live demo:** https://waheedbada.github.io/kobo/
 
 ![Kobo screenshot](screenshot.png)
 
@@ -28,7 +28,7 @@ No frameworks and no build step, on purpose. The project shows core JavaScript s
 ## Run it locally
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/kobo.git
+git clone https://github.com/waheedbada/kobo.git
 cd kobo
 # Open index.html in your browser, or use the VS Code "Live Server" extension
 ```
@@ -45,5 +45,5 @@ All data lives in one array, `transactions`. Every change (add, delete, filter) 
 
 ## Author
 
-**YOUR NAME** — Computer Science, University of Lagos
-[LinkedIn](https://linkedin.com/in/YOUR-PROFILE) · [Email](mailto:you@example.com)
+**Waheed Bada** — Computer Science, University of Lagos
+[Email](mailto:badawaheedbwb@gmail.com)
