@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kobo — Naira Budget Tracker</title>
+  <meta name="description" content="Track your income and expenses in Naira. Built with plain HTML, CSS and JavaScript." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="container header__inner">
+      <h1 class="logo">Kobo<span class="logo__dot">.</span></h1>
+      <button id="theme-toggle" class="btn btn--ghost" type="button" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Summary cards: filled in by JavaScript -->
+    <section class="summary" aria-label="Summary">
+      <div class="card summary__card">
+        <p class="summary__label">Balance</p>
+        <p id="balance" class="summary__value">₦0.00</p>
+      </div>
+      <div class="card summary__card">
+        <p class="summary__label">Income</p>
+        <p id="income" class="summary__value summary__value--income">₦0.00</p>
+      </div>
+      <div class="card summary__card">
+        <p class="summary__label">Expenses</p>
+        <p id="expenses" class="summary__value summary__value--expense">₦0.00</p>
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- Add transaction form -->
+      <section class="card">
+        <h2 class="card__title">Add transaction</h2>
+        <form id="tx-form" novalidate>
+          <label class="field">
+            <span>Description</span>
+            <input id="description" type="text" placeholder="e.g. Bus fare to campus" maxlength="60" required />
+          </label>
+
+          <label class="field">
+            <span>Amount (₦)</span>
+            <input id="amount" type="number" placeholder="e.g. 1500" min="1" step="0.01" required />
+          </label>
+
+          <div class="field-row">
+            <label class="field">
+              <span>Type</span>
+              <select id="type">
+                <option value="expense">Expense</option>
+                <option value="income">Income</option>
+              </select>
+            </label>
+
+            <label class="field">
+              <span>Category</span>
+              <select id="category"></select>
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Date</span>
+            <input id="date" type="date" required />
+          </label>
+
+          <p id="form-error" class="form-error" role="alert"></p>
+          <button class="btn btn--primary btn--full" type="submit">Add</button>
+        </form>
+      </section>
+
+      <!-- Spending chart -->
+      <section class="card">
+        <h2 class="card__title">Spending by category</h2>
+        <div id="chart" class="chart"></div>
+      </section>
+    </div>
+
+    <!-- Transaction list -->
+    <section class="card">
+      <div class="list-header">
+        <h2 class="card__title">Transactions</h2>
+        <div class="filters">
+          <input id="filter-month" type="month" aria-label="Filter by month" />
+          <button id="clear-month" class="btn btn--ghost" type="button">All time</button>
+          <select id="filter-type" aria-label="Filter by type">
+            <option value="all">All</option>
+            <option value="income">Income</option>
+            <option value="expense">Expenses</option>
+          </select>
+          <button id="export-csv" class="btn btn--ghost" type="button">Export CSV</button>
+        </div>
+      </div>
+      <ul id="tx-list" class="tx-list"></ul>
+      <p id="empty-state" class="empty">No transactions yet. Add one above.</p>
+    </section>
+  </main>
+
+  <footer class="footer container">
+    <p>Built with plain HTML, CSS & JavaScript. Data is saved in your browser only.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
